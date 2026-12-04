@@ -21,6 +21,8 @@ const NAV = [
   { label: "Expenses", href: "/admin/expenses", code: "EX" },
   { label: "Profit", href: "/admin/profit", code: "PF" },
   { label: "Fraud review", href: "/admin/fraud", code: "FR" },
+  { label: "Integrations", href: "/admin/integrations", code: "IG" },
+  { label: "Developer API", href: "/admin/developer-api", code: "API" },
   { label: "Settings", href: "/admin/settings", code: "ST" },
 ];
 

@@ -1,0 +1,12 @@
+const endpoints = [
+  ["GET", "/api/health", "Deployment health check; verifies database connectivity."],
+  ["POST", "/api/checkout", "Creates an authenticated customer checkout from the public storefront."],
+  ["POST", "/api/contact", "Sends a customer enquiry into the store workflow."],
+  ["GET", "/api/orders/track", "Returns the status for a customer order-tracking request."],
+  ["GET, POST", "/api/webhooks/whatsapp", "Meta webhook verification and WhatsApp reply processing."],
+  ["GET", "/api/admin/dashboard", "Authenticated admin dashboard data."],
+];
+
+export default function DeveloperApiPage() {
+  return <div className="space-y-6"><section className="border-b border-slate-200 pb-5"><p className="text-[11px] font-bold tracking-[.16em] text-sky-700">INTEGRATION REFERENCE</p><h1 className="mt-1 text-2xl font-black tracking-tight">Developer API</h1><p className="mt-2 max-w-3xl text-sm text-slate-600">Reference for the API routes that ship with this storefront. Admin routes require an active admin session; secrets and provider tokens must only be added in the Vercel environment settings.</p></section><section className="rounded-xl border border-slate-200 bg-white shadow-sm"><div className="border-b border-slate-200 p-4"><h2 className="font-black">Available endpoints</h2></div><div className="divide-y divide-slate-100">{endpoints.map(([method, path, detail]) => <div key={path} className="grid gap-2 p-4 sm:grid-cols-[110px_270px_1fr] sm:items-center"><span className="w-fit rounded bg-sky-50 px-2 py-1 text-[10px] font-black text-sky-800">{method}</span><code className="text-sm font-bold text-slate-950">{path}</code><p className="text-sm text-slate-600">{detail}</p></div>)}</div></section><section className="grid gap-4 lg:grid-cols-2"><div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950"><h2 className="font-black">Authentication</h2><p className="mt-2">Admin APIs use the secure <code>pks_admin_token</code> HTTP-only session cookie. Do not expose admin APIs through a public token or embed credentials in frontend code.</p></div><div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950"><h2 className="font-black">Production checklist</h2><ul className="mt-2 list-disc space-y-1 pl-5"><li>Set <code>NEXT_PUBLIC_APP_URL</code> to the live HTTPS domain.</li><li>Set a strong <code>JWT_SECRET</code> and database URL in Vercel.</li><li>Use the public <code>/api/health</code> route after each deploy.</li></ul></div></section></div>;
+}
