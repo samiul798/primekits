@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getSettings } from "@/lib/settings";
 
 type Channel = {
   name: string;
@@ -52,7 +53,8 @@ const channels: Channel[] = [
   },
 ];
 
-export default function IntegrationsPage() {
+export default async function IntegrationsPage() {
+  const settings = await getSettings();
   const messaging = channels.filter((channel) => channel.kind === "Messaging");
   const sales = channels.filter((channel) => channel.kind === "Sales");
   return <div className="space-y-7">
@@ -60,6 +62,11 @@ export default function IntegrationsPage() {
       <p className="text-[11px] font-bold tracking-[.16em] text-sky-700">CONNECTIONS</p>
       <h1 className="mt-1 text-2xl font-black tracking-tight">Integrations</h1>
       <p className="mt-2 max-w-3xl text-sm text-slate-600">Set up channels safely without exposing credentials in the browser. A channel only becomes live after its provider credentials are configured on the server.</p>
+    </section>
+    <section className="grid gap-3 sm:grid-cols-3">
+      <ProfileLink label="Facebook page" value={settings.facebook} />
+      <ProfileLink label="WhatsApp" value={settings.whatsapp ? `https://wa.me/${settings.whatsapp.replace(/\D/g, "").replace(/^0/, "880")}` : ""} />
+      <ProfileLink label="Instagram" value={settings.instagram} />
     </section>
     <ChannelGroup title="Connect your chat channels" description="Messaging setup and automation status." items={messaging} />
     <ChannelGroup title="Sales channels" description="Marketplace and storefront synchronization readiness." items={sales} />
@@ -69,6 +76,10 @@ export default function IntegrationsPage() {
       <Link href="/admin/developer-api" className="font-bold underline underline-offset-4">Developer API guide</Link>.
     </section>
   </div>;
+}
+
+function ProfileLink({ label, value }: { label: string; value: string }) {
+  return <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><p className="text-[10px] font-bold tracking-wide text-slate-500">{label.toUpperCase()}</p>{value ? <a href={value} target="_blank" rel="noreferrer" className="mt-2 block truncate text-sm font-bold text-sky-800 underline underline-offset-4">Open connected profile</a> : <Link href="/admin/settings" className="mt-2 block text-sm font-bold text-amber-800 underline underline-offset-4">Add profile in Settings</Link>}</div>;
 }
 
 function ChannelGroup({ title, description, items }: { title: string; description: string; items: Channel[] }) {

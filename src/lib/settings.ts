@@ -33,12 +33,12 @@ export const DEFAULT_SETTINGS: BusinessSettings = {
   businessName: "PrimeKits Studio",
   tagline: "Jerseys, T-shirts, shirts, hoodies and high-necks",
   logo: "",
-  phone: "",
-  whatsapp: "",
+  phone: "01580668021",
+  whatsapp: "01580668021",
   email: "support@primekits.studio",
   address: "Dhaka, Bangladesh",
-  facebook: "",
-  instagram: "",
+  facebook: "https://www.facebook.com/profile.php?id=100063997387390",
+  instagram: "https://www.instagram.com/__primekits_studio__/",
   youtube: "",
   tiktok: "",
   deliveryInsideDhaka: 60,
@@ -61,6 +61,18 @@ const loadSettings = unstable_cache(async (): Promise<BusinessSettings> => {
     const merged: Record<string, unknown> = { ...DEFAULT_SETTINGS };
     for (const r of rows) {
       merged[r.key] = r.value as unknown;
+    }
+    // These optional Vercel environment values intentionally take precedence
+    // over database settings. This lets the production contact channels be
+    // corrected without a database migration or exposing a settings session.
+    const contactOverrides: Partial<BusinessSettings> = {
+      whatsapp: process.env.STORE_WHATSAPP,
+      phone: process.env.STORE_PHONE,
+      facebook: process.env.STORE_FACEBOOK_URL,
+      instagram: process.env.STORE_INSTAGRAM_URL,
+    };
+    for (const [key, value] of Object.entries(contactOverrides)) {
+      if (typeof value === "string" && value.trim()) merged[key] = value.trim();
     }
     return merged as unknown as BusinessSettings;
   } catch {
